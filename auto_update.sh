@@ -1,15 +1,8 @@
 #!/bin/bash
-
-# Navigate to your repository
-cd ~/heroic-github || exit
-
-# Run the python update script
-/usr/bin/python3 update_library.py
-
-# Check if index.html was changed, then commit and push
-git add index.html
-if ! git diff --quiet || ! git diff --staged --quiet; then
-    git pull --rebase origin main
-    git commit -m "Automated daily local library refresh (Epic, GOG, Prime)"
-    git push
+cd /home/RJizzo/heroic-github || exit 1
+/usr/bin/python3 /home/RJizzo/heroic-github/update_library.py
+git add -A
+if ! git diff --cached --quiet; then
+git commit -m "Automated daily local library refresh (Epic, GOG, Prime)"
 fi
+git pull --rebase origin main && git push
