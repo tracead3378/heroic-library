@@ -1,5 +1,10 @@
 import glob
 import json
+import re
+
+def clean_game_title(title):
+    cleaned = re.sub(r'(?:\s*\[?NEW\]?|\s*NEW)+$', '', title.strip(), flags=re.IGNORECASE)
+    return cleaned.strip() or title.strip()
 import os
 import re
 import subprocess
@@ -125,6 +130,7 @@ def load_games():
     # Deduplicate games
     unique_games = {}
     for g in games:
+        g["title"] = clean_game_title(g["title"])
         unique_key = (g["title"].lower(), g["key"])
         if unique_key not in unique_games:
             unique_games[unique_key] = g
